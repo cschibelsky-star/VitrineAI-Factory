@@ -14,6 +14,7 @@ on:
     branches:
       - consolidation/factory-baseline-v1
       - fix/via-factory-gates-20261020
+      - codex/dev001-consolidacao-014-receipt
     paths:
       - "factory-core/**"
       - "factory-runtime/**"

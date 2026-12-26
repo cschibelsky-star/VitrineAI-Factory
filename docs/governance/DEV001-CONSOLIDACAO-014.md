@@ -1,0 +1,13 @@
+# DEV001-CONSOLIDACAO-014 — Recepção isolada do candidato Codex
+
+## AÇÃO NO CODEX
+Reconciliar a ponte publicada no Escritório (01b3aed2fbcb07b4c885b62f8d4d8aa5742938fd, CI 51946693705, 176/176) com a Factory canônica (VitrineAI-Factory, fix/via-factory-gates-20261020, 6fce47a12b48f5502deee61f4fdfcb97ce153077). Autorização adicional expressa: publicar apenas branch isolada e executar CI da Factory. Sem merge, deploy, ativação em HML ou produção, inferências ou consumo de créditos.
+
+## AUDITORIA CHATGPT
+A baseline registrada no V5 aponta para consolidation/factory-baseline-v1; checkout VPS observado na branch fix/via-factory-gates-20261020. Não se inferiu SHA do runtime a partir do GitHub. A rota GET /api/via/factory/missions/{id}, schema factory.mission.read.v1, é exclusivamente de consulta. Reutilizar FactoryMission, mission_dna, consulta VIA, testes Laravel com SQLite descartável; não reutilizar a credencial de leitura para escrita, o runner interno ou o intake comercial. Nenhum receptor POST do pacote team.factory_candidate_package.v1 foi identificado nessa linha.
+
+O candidato adiciona POST /api/devops/factory/candidates exclusivamente com APP_ENV=testing + feature flag explícita + Bearer dedicado. Valida os campos e SHA do patch, preserva as flags de bloqueio, persiste pacote opaco e vincula uma única missão nativa planned (sem steps ou execução), com idempotência transacional por ID de origem. Resposta 201 aceita apenas para revisão; replay 200, conflito 409. Recebimento não equivale a aprovação do código, QA independente, despacho, deploy ou execução. Todas as origens/reviews/isolamento recebidos são alegações do pacote; não promovê-las a evidência independente. A fixture foi produzida pela ponte 012 real em loopback com verificador e revisão explicitamente sintéticos, sem chamada de modelo. SHA do patch e não alteração do checkout verificados. O CI anterior do Escritório comprova Bubblewrap em testes separados, não em uma prova integrada desta missão.
+
+Testes novos de feature: receipt, idempotência, conflitos, autenticação, flags e adulteração, isolamento de ambiente e consulta VIA. No ChatGPT não há PHP/Composer/Docker; a execução real é pendente do CI da Factory, cujo gatilho push foi acrescido apenas nesta branch. A migration existe somente como código candidato e em DB SQLite efêmero do CI; nenhuma migration em ambiente ativo. Não modificar o protocolo do Escritório 012.
+
+O aceite do pacote sintético no receptor nativo ainda depende do CI e de evidências, sem publicação de capacidade operacional nem promoção automática. Handoff externo após o commit deve registrar SHA/run/resultados e pendências.

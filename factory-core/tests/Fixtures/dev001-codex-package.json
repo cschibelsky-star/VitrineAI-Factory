@@ -1,0 +1,30 @@
+{
+  "schema": "team.factory_candidate_package.v1",
+  "candidate": {
+    "schema": "team.codex_candidate.v1",
+    "missionId": "07075750-068c-4bd2-82dd-020633515c2b",
+    "requestHash": "36dc89fb95fe7f53f2eb18ac0b83d9f1f33c8620cb1d4b57891ef0919af5762f",
+    "baseCommit": "cd6feba8467efca58891314be6321ecd60576194",
+    "patchSha256": "57d2a7e7665490a299abd0eb5ec76c1524ea87bb97823923aa50652e49935f6b",
+    "status": "reviewed_candidate",
+    "verification": {
+      "status": "passed",
+      "isolation": "bubblewrap",
+      "patchSha256": "57d2a7e7665490a299abd0eb5ec76c1524ea87bb97823923aa50652e49935f6b",
+      "stdoutSha256": "63611b751fbfd773a8df1141ac2d7a3208564c355584fa344b11a9f206189927",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "appliedToWorkspace": false,
+      "exitCode": 0
+    },
+    "reviewedAt": "2026-12-26T12:52:21.648Z",
+    "provenance": "operator_supplied_unverified_codex_origin",
+    "inferenceVerified": false,
+    "externalDispatch": false,
+    "mergeAuthorized": false,
+    "deployAuthorized": false
+  },
+  "targetRepository": "cschibelsky-star/escritorio-devops-factory",
+  "requiresFactoryAcceptance": true,
+  "dispatched": false,
+  "patch": "diff --git a/docs/sample.md b/docs/sample.md\n--- a/docs/sample.md\n+++ b/docs/sample.md\n@@ -1 +1 @@\n-original\n+candidate\n"
+}
